@@ -21,14 +21,25 @@ void *printLetter(void *arg){
 	}
 	pthread_exit(NULL);
 }
+void *printSymbol(void *arg) {
+    char sym[] = {'@','#','$','%','&'};
+    int i;
+    for (i = 0; i < 5; i++) {
+        printf("Thread 3: %c\n", sym[i]);
+        sleep(1);
+    }
+    pthread_exit(NULL);
+}
 
 int main(){
-	pthread_t thread1, thread2;
+	pthread_t thread1, thread2,thread3;
 	
 	pthread_create(&thread1, NULL, printNumber, NULL);
 	pthread_create(&thread2, NULL, printLetter, NULL);
+	pthread_create(&thread3, NULL, printSymbol, NULL);
 	
 	pthread_join(thread1,NULL);
 	pthread_join(thread2,NULL);
+	pthread_join(thread3, NULL);
 	return 0;
 }
